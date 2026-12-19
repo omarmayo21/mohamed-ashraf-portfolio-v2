@@ -1,0 +1,10 @@
+node_modules/
+raw/
+*.log
+shot.js
+m.js
+mob.js
+dbg.js
+run-shots.sh
+package.json
+package-lock.json
