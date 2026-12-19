@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mohamed Ashraf — Senior Graphic Designer / Art Director</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(assets/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(assets/fonts/instrument-serif-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-var.woff2) format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Arabic';src:url(assets/fonts/arabic-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--void:#0C0B0A;--off:#F4F1EA;--dim:rgba(244,241,234,.62);--line:rgba(244,241,234,.15);--yellow:#FFD400}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--void);color:var(--off);overflow:hidden;-webkit-font-smoothing:antialiased;font-family:Archivo,system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* strip */
+.strip{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1.2fr 1fr .9fr auto;
+  border-bottom:1px solid var(--line);background:rgba(12,11,10,.82);backdrop-filter:blur(9px)}
+.cell{padding:15px 22px 16px;border-right:1px solid var(--line);min-width:0}
+.cell .k{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45);margin-bottom:7px}
+.cell .v{font-size:13px;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .v b{font-weight:400;font-variant-numeric:tabular-nums}
+.cell--nav{border-right:0;display:flex;align-items:center;gap:24px;padding-right:26px}
+.cell--nav a{font-size:12.5px;color:var(--dim);transition:color .3s}
+.cell--nav a:hover,.cell--nav a.on{color:var(--off)}
+
+/* deck */
+.deck{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.slide.on{opacity:1;pointer-events:auto}
+
+/* cover */
+.plate{position:absolute;inset:0;z-index:0}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:56% 62%;opacity:.98}
+.plate::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(12,11,10,.95) 0%,rgba(12,11,10,.74) 34%,rgba(12,11,10,.05) 64%,rgba(12,11,10,.30) 100%),
+             linear-gradient(0deg,rgba(12,11,10,.92) 0%,rgba(12,11,10,0) 40%)}
+.cover__inner{position:absolute;left:44px;right:44px;bottom:64px;z-index:3;max-width:1080px}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(72px,10.4vw,152px);
+  line-height:.86;letter-spacing:-.022em;margin-bottom:26px}
+h1 em{font-style:italic;color:var(--yellow)}
+.lead{font-size:18.5px;line-height:1.5;color:rgba(244,241,234,.74);max-width:44ch}
+.cover__foot{display:flex;align-items:center;gap:26px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:11px;background:var(--yellow);color:#0C0B0A;
+  padding:15px 24px;font-size:13px;font-weight:600;letter-spacing:.02em;border-radius:2px;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,212,0,.18)}
+.btn svg{width:14px;height:14px}
+.link-quiet{font-size:13px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .3s,border-color .3s}
+.link-quiet:hover{color:var(--off);border-color:var(--off)}
+
+/* work screens */
+.work{position:absolute;inset:0;padding:104px 44px 78px;z-index:2}
+.work__plate{position:absolute;inset:0;z-index:0}
+.work__plate img{width:100%;height:100%;object-fit:cover;object-position:20% 80%;opacity:.5}
+.work__plate::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,10,.88) 0%,rgba(12,11,10,.74) 38%,rgba(12,11,10,.84) 100%)}
+.work__label{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,241,234,.5)}
+.work__title{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(36px,3.7vw,56px);line-height:.96;
+  letter-spacing:-.018em;margin:14px 0 0;max-width:300px}
+.work__title em{font-style:italic;color:var(--yellow)}
+.work__note{margin-top:22px;font-size:17px;line-height:1.55;color:rgba(244,241,234,.6);max-width:300px}
+.work__grid{position:absolute;left:400px;right:44px;top:104px;columns:3;column-gap:26px}
+.work__grid--4{columns:4}
+.work__grid--camp{grid-template-rows:auto auto}
+.work__grid--air{columns:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:26px;align-items:start}
+.fig{break-inside:avoid;margin:0 0 26px}
+.work__grid--air .fig{margin:0}
+.work__more{display:inline-block;margin-top:26px;font-size:13px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:3px}
+.work__more:hover{color:var(--off);border-color:var(--off)}
+.fig img{box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.fig figcaption{margin-top:11px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.52)}
+.fig--1{grid-column:span 6}
+.fig--2{grid-column:span 3}
+.fig--3{grid-column:span 5}
+.fig--4{grid-column:span 4}
+.fig--5{grid-column:span 3}
+.fig--6{grid-column:span 2}
+.fig--7{grid-column:span 7}
+.fig--8{grid-column:span 4}
+.fig--indent{grid-column-start:8}
+.fig--indent2{grid-column-start:2}
+
+/* method */
+.method{position:absolute;left:400px;right:44px;top:104px;bottom:78px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.step{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:baseline;padding:34px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,4.4vw,68px);
+  line-height:.94;letter-spacing:-.02em}
+.step h3 em{font-style:italic;color:var(--yellow)}
+.step p{font-size:18px;line-height:1.58;color:rgba(244,241,234,.72);max-width:56ch}
+
+/* about */
+.about{position:absolute;left:400px;right:44px;top:104px;bottom:78px;display:grid;grid-template-columns:1fr 300px;gap:56px}
+.about__body p{font-size:19px;line-height:1.6;color:rgba(244,241,234,.78);max-width:52ch}
+.about__body p+p{margin-top:22px}
+.about__body .quote{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(28px,2.6vw,40px);line-height:1.15;
+  letter-spacing:-.015em;color:var(--off);margin-top:40px;max-width:24ch}
+.about__body .quote em{font-style:italic;color:var(--yellow)}
+.clients{margin-top:52px}
+.clients .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45);margin-bottom:12px}
+.clients p{font-size:16.5px;line-height:1.6;color:rgba(244,241,234,.62);max-width:52ch}
+.about__side{display:flex;flex-direction:column;gap:22px}
+.portrait img{filter:grayscale(.1)}
+.now{border:1px solid var(--line);padding:20px 20px 22px;border-radius:2px;background:rgba(244,241,234,.03)}
+.now .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45);margin-bottom:12px}
+.now p{font-size:15.5px;line-height:1.5;color:rgba(244,241,234,.8)}
+.now p+p{margin-top:8px;color:rgba(244,241,234,.55)}
+.now .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
+
+/* contact */
+.contact{position:absolute;left:44px;right:44px;top:104px;bottom:78px;display:flex;flex-direction:column;justify-content:center}
+.contact h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(56px,7.4vw,116px);
+  line-height:.9;letter-spacing:-.025em;max-width:14ch}
+.contact h2 em{font-style:italic;color:var(--yellow)}
+.contact .mail{display:inline-block;margin-top:34px;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.01em;
+  border-bottom:1px solid rgba(244,241,234,.3);padding-bottom:6px;transition:border-color .3s,color .3s}
+.contact .mail:hover{color:var(--yellow);border-color:var(--yellow)}
+.contact__row{display:flex;gap:64px;margin-top:56px;flex-wrap:wrap}
+.contact__row .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45);margin-bottom:9px}
+.contact__row a,.contact__row span{font-size:17px;color:rgba(244,241,234,.82)}
+.contact__row a:hover{color:var(--yellow)}
+.brief{display:flex;gap:80px;margin-top:auto;padding-top:46px}
+.brief .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.45);margin-bottom:12px}
+.brief p{font-size:17px;line-height:1.62;color:rgba(244,241,234,.66)}
+.arabic{margin-top:46px;font-family:'Arabic',serif;font-size:22px;color:rgba(244,241,234,.5);direction:rtl;text-align:right}
+
+/* pager */
+.pager{position:fixed;left:44px;right:44px;bottom:24px;z-index:30;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.pager span{margin-right:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,241,234,.38)}
+.pager button{border:1px solid rgba(244,241,234,.22);border-radius:999px;padding:9px 18px;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.8);transition:border-color .3s,color .3s,opacity .3s}
+.pager button:hover:not(:disabled){border-color:var(--off);color:var(--off)}
+.pager button:disabled{opacity:.26;cursor:default}
+
+/* mobile */
+@media(max-width:820px){
+  body{overflow:hidden}
+  .strip{grid-template-columns:1fr auto}
+  .cell{padding:11px 14px 12px}
+  .cell:nth-child(2),.cell:nth-child(3){display:none}
+  .cell--nav{gap:13px;padding-right:14px}
+  .cell--nav a{font-size:10.5px}
+  .cell:first-child{min-width:0;overflow:hidden}
+  .cell:first-child .v{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .deck{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .slide{position:relative;inset:auto;min-height:100dvh;opacity:1;pointer-events:auto}
+  .slide:not(.on){display:none}
+  .plate img{object-position:66% 52%}
+  .cover__inner{left:20px;right:20px;bottom:104px;max-width:none}
+  h1{font-size:clamp(50px,13.6vw,78px);margin-bottom:20px}
+  .lead{font-size:16.5px;line-height:1.5;max-width:none}
+  .cover__foot{margin-top:22px;gap:18px;flex-wrap:wrap}
+  .btn{padding:14px 20px;font-size:12px}
+  .work{padding:88px 20px 96px;position:relative;inset:auto}
+  .work__title{font-size:clamp(34px,10vw,46px);max-width:none}
+  .work__note{font-size:16px;max-width:none}
+  .work__grid{position:static;inset:auto;margin-top:26px;display:flex;flex-direction:column;gap:26px}
+  .fig{grid-column:auto!important;width:auto!important}
+  .fig figcaption{font-size:10.5px}
+  .method{position:relative;inset:auto;margin-top:26px;padding:0}
+  .step{grid-template-columns:1fr;gap:12px;padding:26px 0}
+  .step h3{font-size:clamp(34px,10vw,44px)}
+  .step p{font-size:16.5px}
+  .about{position:relative;inset:auto;margin-top:26px;grid-template-columns:1fr;gap:30px}
+  .about__body p{font-size:17px}
+  .portrait{max-width:220px}
+  .contact{position:relative;inset:auto;padding:88px 20px 110px}
+  .contact h2{font-size:clamp(46px,13vw,64px)}
+  .contact__row{gap:28px;margin-top:36px;flex-direction:column}
+  .arabic{margin-top:36px;text-align:left}
+  .brief{flex-direction:column;gap:26px;margin-top:34px;padding-top:0}
+  .clients{margin-top:34px}
+  .work__more{margin-top:20px}
+  .work__grid{columns:1}
+  .pager{position:fixed;left:20px;right:20px;bottom:18px;justify-content:space-between;background:rgba(12,11,10,.9);padding:8px 0;backdrop-filter:blur(8px)}
+  .pager span{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="cell"><span class="k">Studio</span><span class="v">Mohamed Ashraf — graphic design &amp; art direction</span></div>
+  <div class="cell"><span class="k">Focus</span><span class="v">Identity, campaigns &amp; social</span></div>
+  <div class="cell"><span class="k">Based in</span><span class="v">Cairo, Egypt <b data-clock>--:--</b></span></div>
+  <div class="cell cell--nav"><a class="on" href="#" data-go="0">Work</a><a href="#" data-go="5">About</a><a href="#" data-go="6">Contact</a></div>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 cover -->
+  <section class="slide on" id="s0">
+    <div class="plate"><img src="assets/img/plate-hero.jpg" alt=""></div>
+    <div class="cover__inner">
+      <h1>Mohamed <em>Ashraf</em></h1>
+      <p class="lead">Senior graphic designer and art director in Cairo. Identity, campaigns and social for brands that need to look like they mean it.</p>
+      <div class="cover__foot">
+        <button class="btn" data-go="1">See the work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </button>
+        <a class="link-quiet" href="https://www.behance.net/Ashraf-Artworks" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 campaigns -->
+  <section class="slide" id="s1">
+    <div class="work__plate"><img src="assets/img/plate-b.jpg" alt=""></div>
+    <div class="work">
+      <p class="work__label">Campaigns</p>
+      <h2 class="work__title">One image, one idea, <em>no noise</em>.</h2>
+      <p class="work__note">Key visuals, seasonal work, out of home and launch campaigns. Every piece keeps the shape it was drawn in.</p>
+      <a class="work__more" href="https://www.behance.net/Ashraf-Artworks" target="_blank" rel="noopener">The rest is on Behance</a>
+      <div class="work__grid work__grid--air work__grid--camp">
+        <figure class="fig fig--1"><img src="assets/img/founding-day-01.webp" alt="Saudi Founding Day campaign"><figcaption>Saudi Founding Day</figcaption></figure>
+        <figure class="fig fig--4"><img src="assets/img/mars-01.webp" alt="Mars Real Estate key visual"><figcaption>Mars Real Estate</figcaption></figure>
+        <figure class="fig fig--3"><img src="assets/img/alqima-academy-01.webp" alt="Al Qima Academy campaign"><figcaption>Al Qima Academy</figcaption></figure>
+        <figure class="fig fig--5"><img src="assets/img/backtoschool-01.webp" alt="Back to school campaign"><figcaption>Back to school</figcaption></figure>
+        <figure class="fig fig--4"><img src="assets/img/palmhills-01.webp" alt="Palm Hills banner"><figcaption>Palm Hills</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 social -->
+  <section class="slide" id="s2">
+    <div class="work__plate"><img src="assets/img/plate-b.jpg" alt=""></div>
+    <div class="work">
+      <p class="work__label">Social</p>
+      <h2 class="work__title">Made to be posted by <em>someone else</em>.</h2>
+      <p class="work__note">Monthly content systems, templates and campaign sets for education, hospitality, healthcare and retail. Arabic first.</p>
+      <a class="work__more" href="https://www.behance.net/Ashraf-Artworks" target="_blank" rel="noopener">The rest is on Behance</a>
+      <div class="work__grid work__grid--4">
+        <figure class="fig"><img src="assets/img/xonda-01.webp" alt="Xonda KSA social post"><figcaption>Xonda KSA</figcaption></figure>
+        <figure class="fig"><img src="assets/img/kadmly-02.webp" alt="Kadmly social post"><figcaption>Kadmly</figcaption></figure>
+        <figure class="fig"><img src="assets/img/marseilia-02.webp" alt="Marseilia Group post"><figcaption>Marseilia Group</figcaption></figure>
+        <figure class="fig"><img src="assets/img/abdelrazek-01.webp" alt="Dr Abdelrazeq post"><figcaption>Dr Abdelrazeq</figcaption></figure>
+        <figure class="fig"><img src="assets/img/xonda-p3.webp" alt="Xonda KSA social post"><figcaption>Xonda KSA</figcaption></figure>
+        <figure class="fig"><img src="assets/img/kadmly-01.webp" alt="Kadmly social post"><figcaption>Kadmly</figcaption></figure>
+        <figure class="fig"><img src="assets/img/alqima-ksa-01.webp" alt="Al Qima National Day post"><figcaption>Al Qima</figcaption></figure>
+        <figure class="fig"><img src="assets/img/marseilia-01.webp" alt="Marseilia Group post"><figcaption>Marseilia Group</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 identity -->
+  <section class="slide" id="s3">
+    <div class="work__plate"><img src="assets/img/plate-b.jpg" alt=""></div>
+    <div class="work">
+      <p class="work__label">Identity</p>
+      <h2 class="work__title">Built to survive <em>being used</em>.</h2>
+      <p class="work__note">Marks, systems and brand books handed to a team that still hold together: furniture, automotive, real estate, hospitality, retail.</p>
+      <a class="work__more" href="https://www.behance.net/Ashraf-Artworks" target="_blank" rel="noopener">The rest is on Behance</a>
+      <div class="work__grid work__grid--air">
+        <figure class="fig" style="grid-column:1 / span 8"><img src="assets/img/domicile-01.webp" alt="Domicile brand system"><figcaption>Domicile</figcaption></figure>
+        <figure class="fig" style="grid-column:10 / span 3"><img src="assets/img/trust-01.webp" alt="Trust Real Estate identity"><figcaption>Trust Real Estate</figcaption></figure>
+        <figure class="fig" style="grid-column:1 / span 5"><img src="assets/img/perfume-01.webp" alt="Mahmoud Saeed perfume packaging"><figcaption>Mahmoud Saeed Co</figcaption></figure>
+          <figure class="fig" style="grid-column:7 / span 3"><img src="assets/img/vega-01.webp" alt="Vega Car Care identity"><figcaption>Vega Car Care</figcaption></figure>
+          <figure class="fig" style="grid-column:10 / span 3"><img src="assets/img/marseilia-01.webp" alt="Marseilia Group identity"><figcaption>Marseilia Group</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 method -->
+  <section class="slide" id="s4">
+    <div class="work">
+      <p class="work__label">Method</p>
+      <h2 class="work__title">The work is <em>the method</em>.</h2>
+      <div class="method">
+        <div class="step">
+          <h3>Idea</h3>
+          <p>The brief, the audience, the one thing the work has to say. Direction on a single page before anything is drawn, so the decision is made once and defended after.</p>
+        </div>
+        <div class="step">
+          <h3>Key visual</h3>
+          <p>One image carried across every format without losing its shape. Built in the real sizes from the start, so it holds on a billboard and on a phone.</p>
+        </div>
+        <div class="step">
+          <h3>System</h3>
+          <p>Type, colour, grid and the rules written down. The brand keeps working after the file is handed over, and the next designer can follow it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 about -->
+  <section class="slide" id="s5">
+    <div class="work">
+      <p class="work__label">About</p>
+      <h2 class="work__title">Cairo, straight to <em>the point</em>.</h2>
+      <div class="about">
+        <div class="about__body">
+          <p>Senior graphic designer and art director. I work with brands that need to look like they know what they are doing: academies, developers, clinics, restaurants, retail. Arabic first, bilingual when it earns its place.</p>
+          <p>Clients get the system, not just the picture. Type, colour, grid and the rules that keep them in line after I hand the file over.</p>
+          <p class="quote">Clear beats clever. <em>Every time, in every format.</em></p>
+          <div class="clients">
+            <div class="k">Clients in the book</div>
+            <p>Al Qima Sports Academy · Palm Hills · Mars Real Estate · Coldwell Banker · Domicile · Vega Car Care · Trust Real Estate · Xonda KSA · Marseilia Group · Kadmly</p>
+          </div>
+        </div>
+        <div class="about__side">
+          <div class="portrait"><img src="assets/img/avatar.webp" alt="Portrait of Mohamed Ashraf"></div>
+          <div class="now">
+            <div class="k">Studio</div>
+            <p><span class="dot"></span>Identity, campaigns and social</p>
+            <p>Cairo, Egypt</p>
+            <p>Ashraf.Artworks@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 contact -->
+  <section class="slide" id="s6">
+    <div class="work">
+      <div class="contact">
+        <h2>Brief me <em>something</em>.</h2>
+        <a class="mail" href="mailto:Ashraf.Artworks@gmail.com">Ashraf.Artworks@gmail.com</a>
+        <div class="contact__row">
+          <div><div class="k">Phone</div><a href="tel:+201013411944">+20 101 341 1944</a></div>
+          <div><div class="k">Behance</div><a href="https://www.behance.net/Ashraf-Artworks" target="_blank" rel="noopener">behance.net/Ashraf-Artworks</a></div>
+          <div><div class="k">Instagram</div><a href="https://www.instagram.com/Ashraf_Artworks" target="_blank" rel="noopener">@Ashraf_Artworks</a></div>
+        </div>
+        <div class="brief">
+          <div>
+            <div class="k">What to send</div>
+            <p>What the brand actually does<br>Who it has to convince<br>Deadline and the real format sizes</p>
+          </div>
+          <div>
+            <div class="k">What comes back</div>
+            <p>One direction, drawn in the real sizes.<br>Type, colour and grid written down.</p>
+          </div>
+        </div>
+        <div class="arabic">محمد أشرف — معرض الأعمال</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="pager">
+  <span id="pcount">Cover</span>
+  <button id="prev" disabled>Prev</button>
+  <button id="next">Next</button>
+</div>
+
+<script>
+(function(){
+  var names=['Cover','Campaigns','Social','Identity','Method','About','Contact'];
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0,busy=false;
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),pc=document.getElementById('pcount');
+  var deck=document.getElementById('deck');
+  function paint(){
+    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    pc.textContent=names[i];
+    document.querySelectorAll('.cell--nav a').forEach(function(a){
+      var t=+a.getAttribute('data-go');a.classList.toggle('on',t===i||(i>0&&i<5&&t===0));
+    });
+  }
+  function go(to){
+    if(to<0||to>=slides.length||to===i)return;
+    slides[i].classList.remove('on');i=to;slides[i].classList.add('on');paint();
+    if(window.innerWidth<=820){deck.scrollTop=0;}
+  }
+  prev.addEventListener('click',function(){go(i-1);});
+  next.addEventListener('click',function(){go(i+1);});
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();go(+el.getAttribute('data-go'));});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(i+1);}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+  });
+  var acc=0,t=null;
+  deck.addEventListener('wheel',function(e){
+    if(window.innerWidth<=820)return;
+    acc+=e.deltaY;clearTimeout(t);t=setTimeout(function(){acc=0;},190);
+    if(Math.abs(acc)<30)return;
+    var d=acc>0?1:-1;acc=0;go(i+d);
+  },{passive:true});
+  var sx=null;
+  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>60)go(i+(dx<0?1:-1));
+  },{passive:true});
+  function tick(){var s=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});
+    document.querySelectorAll('[data-clock]').forEach(function(el){el.textContent=s;});}
+  tick();setInterval(tick,15000);
+  paint();
+})();
+</script>
+</body>
+</html>
